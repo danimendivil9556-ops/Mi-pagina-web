@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniel Mendivil - Sitio Personal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== ESTILOS GENERALES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 16px;
+            background: linear-gradient(45deg, #1a1a2e, #16213e, #0f3460);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        h1 {
+            margin: 0 0 15px 0;
+            font-size: 2.8rem;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        h2 {
+            color: #ffd93d;
+            border-bottom: 2px solid rgba(255,217,61,0.3);
+            padding-bottom: 12px;
+            margin-top: 40px;
+            font-size: 2.2rem;
+        }
+
+        h3 {
+            color: #6bc5ff;
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            color: #ffd93d;
+        }
+
+        p {
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        /* ===== TARJETAS ===== */
+        .card {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+        }
+
+        /* ===== NAVEGACIÓN ===== */
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        nav a {
+            color: #6bc5ff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 15px 30px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            background: rgba(107,197,255,0.1);
+            border: 1px solid rgba(107,197,255,0.3);
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            background: #6bc5ff;
+            color: #1a1a2e;
+            transform: translateY(-3px);
+        }
+
+        /* ===== PERFIL ===== */
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255,217,61,0.5);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .profile-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .contact-info p {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+        }
+
+        /* ===== SECCIÓN PERSONAL ===== */
+        .personal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .personal-category {
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #ffd93d;
+        }
+
+        .personal-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .personal-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+        }
+
+        .personal-list li:last-child {
+            border-bottom: none;
+        }
+
+        .personal-list i {
+            color: #ffd93d;
+            width: 25px;
+            font-size: 18px;
+        }
+
+        /* ===== GALERÍA DE FOTOS ===== */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .photo-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            aspect-ratio: 1;
+        }
+
+        .photo-item:hover {
+            transform: scale(1.05);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 25px;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-item:hover .photo-overlay {
+            transform: translateY(0);
+        }
+
+        /* ===== BOTÓN MOSTRAR MÁS/MENOS ===== */
+        .show-more-btn {
+            background: linear-gradient(45deg, #6bc5ff, #075ee2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: transform 0.3s ease;
+            font-size: 16px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .show-more-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255,255,255,0.1);
+            padding: 35px;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 35px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .modal-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .music-player {
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        /* ===== AUTOBIOGRAFÍA ===== */
+        .autobiography-content {
+            padding: 25px;
+        }
+
+        .story-chapter {
+            margin-bottom: 35px;
+            padding: 25px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            border-left: 4px solid #ffd93d;
+        }
+
+        .story-chapter h3 {
+            color: #ffd93d;
+            margin-bottom: 15px;
+        }
+
+        /* ===== PELÍCULAS Y SERIES ===== */
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .media-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .media-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .media-poster {
+            width: 90px;
+            height: 120px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .media-info {
+            flex: 1;
+        }
+
+        .media-info h4 {
+            color: #6bc5ff;
+            margin-bottom: 8px;
+        }
+
+        .media-desc {
+            color: rgba(255,255,255,0.8);
+            font-size: 16px;
+            display: block;
+            margin-top: 12px;
+        }
+
+        /* ===== MÚSICA ===== */
+        .music-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .music-category {
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .music-category h3 {
+            color: #ffd93d;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .music-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .song-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .song-item:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(5px);
+        }
+
+        .song-item i {
+            color: #ff6b6b;
+            font-size: 18px;
+        }
+
+        /* ===== LUGARES PARA VISITAR ===== */
+        .places-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .place-item {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .place-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .place-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .place-info {
+            padding: 20px;
+        }
+
+        .place-info h4 {
+            color: #6bc5ff;
+            margin-bottom: 10px;
+        }
+
+        /* ===== BOTONES ===== */
+        .write-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            color: #1a1a2e;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.3s ease;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .write-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* ===== SECCIÓN HISTORIA ===== */
+        .story-placeholder {
+            text-align: center;
+            padding: 70px 25px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            border: 2px dashed rgba(255,255,255,0.2);
+        }
+
+        /* ===== REDES SOCIALES ===== */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: #075ee2;
+            color: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            font-size: 20px;
+        }
+
+        .social-links a:hover {
+            background: #2c5aa0;
+            transform: translateY(-3px);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            body {
+                font-size: 14px;
+                padding: 15px;
+            }
+            
+            .profile {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .contact-info {
+                justify-content: center;
+            }
+            
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav a {
+                width: 250px;
+                text-align: center;
+            }
+
+            .language-selector {
+                position: relative;
+                top: auto;
+                right: auto;
+                text-align: center;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header principal -->
+        <header>
+            <h1>Daniel Alberto Mendivil Camacho</h1>
+            <p>Ingeniero en Software - Desarrollador Full Stack</p>
+        </header>
+
+        <!-- Navegación -->
+        <nav>
+            <a href="#about">Sobre Mí</a>
+            <a href="#personal">Yo Personal</a>
+            <a href="#gallery">Mis Momentos</a>
+            <a href="#story">Mi Historia</a>
+            <a href="#movies">Cine & Series</a>
+            <a href="#music">Música</a>
+            <a href="#places">Lugares por Visitar</a>
+            <a href="#resume">Currículum</a>
+            <a href="#contact">Contacto</a>
+        </nav>
+
+        <!-- Sección Sobre Mí -->
+        <section id="about" class="card">
+            <h2>Sobre Mí</h2>
+            <div class="profile">
+                <img src="foto de perfil.jpg" alt="Daniel Mendivil" class="profile-img">
+                <div class="profile-info">
+                    <p>Soy un futuro ingeniero en Software, que es algo introvertido, serio, callado, disfruta mucho de la compañia
+                        de sus seres queridos, disfruto mucho el tiempo familiar y con amigos, me facina la birria, unos de mis Hobbies
+                        mas destacados es el escuchar musica, gusto por jugar videojuegos de diferentes generos.
+                    </p>
+                    
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> danimendivil9556@gmail.com</p>
+                        <p><i class="fas fa-phone"></i> 642 183 2219</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Navojoa, Sonora</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Personal -->
+        <section id="personal" class="card">
+            <h2>Yo Más Allá del Código</h2>
+            <div class="personal-grid">
+                <div class="personal-category">
+                    <h3>🎮 Gustos y Hobbies</h3>
+                    <ul class="personal-list">
+                        <li><i class="fas fa-gamepad"></i> Videojuegos MOBA (especialmente LoL)</li>
+                        <li><i class="fas fa-music"></i> Escuchar música de diferentes géneros</li>
+                        <li><i class="fas fa-coffee"></i> Tomarme tiempos para mí mismo</li>
+                    </ul>
+                </div>
+
+                <div class="personal-category">
+                    <h3>💖 Pasiones Personales</h3>
+                    <ul class="personal-list">
+                        <li><i class="fas fa-gamepad"></i> Jugar videojuegos</li>
+                        <li><i class="fas fa-code"></i> Programar</li>
+                        <li><i class="fas fa-running"></i> Hacer deporte</li>
+                    </ul>
+                </div>
+
+                <div class="personal-category">
+                    <h3>🎯 Metas de Vida</h3>
+                    <ul class="personal-list">
+                        <li><i class="fas fa-briefcase"></i> Conseguir un buen trabajo de programador</li>
+                        <li><i class="fas fa-trophy"></i> Ganar algún torneo de atletismo</li>
+                    </ul>
+                </div>
+
+                <div class="personal-category">
+                    <h3>🌟 Filosofía Personal</h3>
+                    <p><i class="fas fa-quote-left"></i> No importa lo mal que me trate la vida, no pienso dejar de ser buena persona <i class="fas fa-quote-right"></i></p>
+                </div>
+
+                <div class="personal-category">
+                    <h3>😊 Cosas que me hacen feliz</h3>
+                    <ul class="personal-list">
+                        <li><i class="fas fa-users"></i> Salidas con amigos</li>
+                        <li><i class="fas fa-comments"></i> Charlas de mucho tiempo</li>
+                        <li><i class="fas fa-heart"></i> Compañía de las personas que quiero</li>
+                        <li><i class="fas fa-home"></i> Tiempo en familia y amigos</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galería de Fotos -->
+        <section id="gallery" class="card">
+            <h2>Mis Momentos Especiales</h2>
+            <p>Cada foto tiene una historia y una canción que la hace única. Haz click para descubrirlas.</p>
+            
+            <div class="gallery" id="photoGallery">
+                <!-- Fotos visibles inicialmente -->
+                <div class="photo-item" onclick="openModal(1)">
+                    <img src="SalidaPrepa.jpg" alt="Salida de prepa">
+                    <div class="photo-overlay">
+                        <h4>Salida de Prepa</h4>
+                        <p>Haz click para ver la historia</p>
+                    </div>
+                </div>
+
+                <div class="photo-item" onclick="openModal(2)">
+                    <img src="FotoGraduacion.jpg" alt="Graduación">
+                    <div class="photo-overlay">
+                        <h4>Graduación</h4>
+                        <p>Haz click para ver la historia</p>
+                    </div>
+                </div>
+
+                <div class="photo-item" onclick="openModal(3)">
+                    <img src="SalidaConClau.jpg" alt="Amistades universidad">
+                    <div class="photo-overlay">
+                        <h4>Un cafe mil recuerdos</h4>
+                        <p>Haz click para ver la historia</p>
+                    </div>
+                </div>
+
+                <div class="photo-item" onclick="openModal(4)">
+                    <img src="AmistadesUni.jpg" alt="Selfie especial">
+                    <div class="photo-overlay">
+                        <h4>Mi grupo de la Uni</h4>
+                        <p>Haz click para ver la historia</p>
+                    </div>
+                </div>
+
+                <div class="photo-item" onclick="openModal(5)">
+                    <img src="Selfiee.jpg" alt="Momento con amigos">
+                    <div class="photo-overlay">
+                        <h4>Selfie</h4>
+                        <p>Haz click para ver la historia</p>
+                    </div>
+                </div>
+
+                <div class="photo-item" onclick="openModal(6)">
+                    <img src="SalidaAlCine.jpg" alt="Mi papá y yo">
+                    <div class="photo-overlay">
+                        <h4>Salida al cine</h4>
+                        <p>Haz click para ver la historia</p>
+                    </div>
+                </div>
+
+                <!-- Fotos ocultas inicialmente -->
+                <div class="photo-item hidden-photo" onclick="openModal(7)">
+                    <img src="Amistad.jpg" alt="Momento especial 7">
+                    <div class="photo-overlay">
+                        <h4>Mi hermanita</h4>
+                        <p>Haz click para ver la historia</p>
+                    </div>
+                </div>
+
+                <div class="photo-item hidden-photo" onclick="openModal(8)">
+                    <img src="PistadeHielo.jpg" alt="Momento especial 8">
+                    <div class="photo-overlay">
+                        <h4>Pista de hielo</h4>
+                        <p>Haz click para ver la historia</p>
+                    </div>
+                </div>
+
+                <div class="photo-item hidden-photo" onclick="openModal(9)">
+                    <img src="SalidaConEri.jpg" alt="Momento especial 9">
+                    <div class="photo-overlay">
+                        <h4>Una nueva amistad</h4>
+                        <p>Haz click para ver la historia</p>
+                    </div>
+                </div>
+
+                <div class="photo-item hidden-photo" onclick="openModal(10)">
+                    <img src="Dadandme.jpg" alt="Momento especial 10">
+                    <div class="photo-overlay">
+                        <h4>Dad and Me</h4>
+                        <p>Haz click para ver la historia</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botón para mostrar más/menos fotos -->
+            <button class="show-more-btn" onclick="togglePhotos()">Mostrar Más Fotos</button>
+        </section>
+
+        <!-- Mi Historia -->
+        <section id="story" class="card">
+            <h2>Mi Historia</h2>
+            <div class="story-placeholder">
+                <i class="fas fa-book-open" style="font-size: 4rem; margin-bottom: 25px; color: #ffd93d;"></i>
+                <h3>Mi Journey Personal</h3>
+                <p>Un vistazo a los momentos que me definieron y las lecciones que moldearon quien soy hoy.</p>
+                <button class="write-btn" onclick="openAutobiography()">Leer Mi Autobiografía</button>
+            </div>
+        </section>
+
+        <!-- Películas y Series Favoritas -->
+        <section id="movies" class="card">
+            <h2>🎬 Mi Cine y Series</h2>
+            <p>Estas son algunas de las producciones que más han impactado en mi vida:</p>
+            
+            <div class="media-grid">
+                <div class="media-item">
+                    <div class="media-poster" style="background: linear-gradient(45deg, #1a1a2e, #16213e);">
+                        <i class="fas fa-tv" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <div class="media-info">
+                        <h4>Arcane</h4>
+                        <p>Animación · 2021</p>
+                        <span class="media-desc">Una obra maestra de animación con una narrativa profunda sobre conflicto y progreso.</span>
+                    </div>
+                </div>
+
+                <div class="media-item">
+                    <div class="media-poster" style="background: linear-gradient(45deg, #2c3e50, #34495e);">
+                        <i class="fas fa-film" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <div class="media-info">
+                        <h4>Interestelar</h4>
+                        <p>Ciencia Ficción · 2014</p>
+                        <span class="media-desc">Exploración del amor, el tiempo y la supervivencia humana en el espacio.</span>
+                    </div>
+                </div>
+
+                <div class="media-item">
+                    <div class="media-poster" style="background: linear-gradient(45deg, #e74c3c, #c0392b);">
+                        <i class="fas fa-film" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <div class="media-info">
+                        <h4>Harry Potter (Saga Completa)</h4>
+                        <p>Fantasía · 2001-2011</p>
+                        <span class="media-desc">El viaje mágico que marcó la infancia de toda una generación.</span>
+                    </div>
+                </div>
+
+                <div class="media-item">
+                    <div class="media-poster" style="background: linear-gradient(45deg, #27ae60, #2ecc71);">
+                        <i class="fas fa-tv" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <div class="media-info">
+                        <h4>The Flash</h4>
+                        <p>Superhéroes · 2014-2023</p>
+                        <span class="media-desc">La historia de Barry Allen y su equipo enfrentando amenazas multiversales.</span>
+                    </div>
+                </div>
+
+                <div class="media-item">
+                    <div class="media-poster" style="background: linear-gradient(45deg, #8e44ad, #9b59b6);">
+                        <i class="fas fa-film" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <div class="media-info">
+                        <h4>Superman (2025)</h4>
+                        <p>Superhéroes · 2025</p>
+                        <span class="media-desc">El reinicio del Hombre de Acero en el Universo DC.</span>
+                    </div>
+                </div>
+
+                <div class="media-item">
+                    <div class="media-poster" style="background: linear-gradient(45deg, #d35400, #e67e22);">
+                        <i class="fas fa-film" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <div class="media-info">
+                        <h4>Vengadores: End Game</h4>
+                        <p>Superhéroes · 2019</p>
+                        <span class="media-desc">El épico final de la Infinity Saga del UCM.</span>
+                    </div>
+                </div>
+
+                <div class="media-item">
+                    <div class="media-poster" style="background: linear-gradient(45deg, #16a085, #1abc9c);">
+                        <i class="fas fa-tv" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <div class="media-info">
+                        <h4>Bakugan</h4>
+                        <p>Anime · 2007-2012</p>
+                        <span class="media-desc">Aventuras con esferas que se transforman en criaturas de batalla.</span>
+                    </div>
+                </div>
+
+                <div class="media-item">
+                    <div class="media-poster" style="background: linear-gradient(45deg, #c0392b, #e74c3c);">
+                        <i class="fas fa-tv" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <div class="media-info">
+                        <h4>Beyblade Evolution</h4>
+                        <p>Anime · 2012-2014</p>
+                        <span class="media-desc">Competencias emocionantes con trompos de batalla.</span>
+                    </div>
+                </div>
+
+                <div class="media-item">
+                    <div class="media-poster" style="background: linear-gradient(45deg, #2980b9, #3498db);">
+                        <i class="fas fa-tv" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <div class="media-info">
+                        <h4>My Hero Academia</h4>
+                        <p>Anime · 2016-Presente</p>
+                        <span class="media-desc">El camino de Izuku Midoriya para convertirse en el héroe número uno.</span>
+                    </div>
+                </div>
+
+                <div class="media-item">
+                    <div class="media-poster" style="background: linear-gradient(45deg, #f39c12, #f1c40f);">
+                        <i class="fas fa-tv" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <div class="media-info">
+                        <h4>Gravity Falls</h4>
+                        <p>Animación · 2012-2016</p>
+                        <span class="media-desc">Misterios sobrenaturales en un pueblo lleno de secretos.</span>
+                    </div>
+                </div>
+
+                <div class="media-item">
+                    <div class="media-poster" style="background: linear-gradient(45deg, #9b59b6, #8e44ad);">
+                        <i class="fas fa-tv" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <div class="media-info">
+                        <h4>Dandadan</h4>
+                        <p>Anime · 2024</p>
+                        <span class="media-desc">Una mezcla única de fantasmas, aliens y romance adolescente.</span>
+                    </div>
+                </div>
+
+                <div class="media-item">
+                    <div class="media-poster" style="background: linear-gradient(45deg, #7f8c8d, #95a5a6);">
+                        <i class="fas fa-tv" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <div class="media-info">
+                        <h4>Tokyo Ghoul</h4>
+                        <p>Anime · 2014-2018</p>
+                        <span class="media-desc">La lucha entre humanos y ghouls en una sociedad dividida.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Música Favorita -->
+        <section id="music" class="card">
+            <h2>🎵 Mi Soundtrack</h2>
+            <p>La música que define mis estados de ánimo y acompaña mis días:</p>
+            
+            <div class="music-grid">
+                <div class="music-category">
+                    <h3>💪 Para Programar</h3>
+                    <div class="music-list">
+                        <div class="song-item" onclick="playSong('El Amar y El Querer', 'https://open.spotify.com/intl-es/track/1jBMT7YNoqPaG67H3FYljs?si=362c7cc7d30c4dd5')">
+                            <i class="fas fa-play-circle"></i>
+                            <span>El Amar y El Querer</span>
+                        </div>
+                        <div class="song-item" onclick="playSong('Rosa Pastel', 'https://open.spotify.com/intl-es/track/3mU0DbuWtUX5KCaovOQZVK?si=819b1ecaa6804c3b')">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Rosa Pastel</span>
+                        </div>
+                        <div class="song-item" onclick="playSong(' Que Daría', 'https://open.spotify.com/intl-es/track/6gNBwxKKovpw87Tt2ihzCY?si=f05e208d51a745bd')">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Que Daría</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="music-category">
+                    <h3>🎮 Para Gaming</h3>
+                    <div class="music-list">
+                        <div class="song-item" onclick="playSong('Luna- En vivo', 'https://open.spotify.com/intl-es/track/7b3k8I1fncAzbk9PHnLkbX?si=d382f7d8eaac4e1c')">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Luna- En vivo</span>
+                        </div>
+                        <div class="song-item" onclick="playSong('Ya no te buscare', 'https://open.spotify.com/intl-es/track/6PNHHdxAG6vR2HNuFpx3de?si=5fd6284b7ba743ac')">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Ya no te buscare</span>
+                        </div>
+                        <div class="song-item" onclick="playSong('Ecos de amor', 'https://open.spotify.com/intl-es/track/3lI5dscCDez8cF6LF3Me7F?si=2e0cd03e15c34137')">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Ecos de Amor</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="music-category">
+                    <h3>😌 Para Relajarme</h3>
+                    <div class="music-list">
+                        <div class="song-item" onclick="playSong('Die for You', 'https://open.spotify.com/intl-es/track/00WLowvlN5cjkYpQV6pjo4?si=3a83942206fd49a5')">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Die for You</span>
+                        </div>
+                        <div class="song-item" onclick="playSong('Cornfield Chase', 'https://open.spotify.com/intl-es/track/6pWgRkpqVfxnj3WuIcJ7WP?si=d16fb034aaf148d7')">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Cornfield Chase</span>
+                        </div>
+                        <div class="song-item" onclick="playSong('ITTY BITTY', 'https://open.spotify.com/intl-es/track/0pcvgRYZOEujTeQIe4LUVj?si=1e32cfe6e0564f63')">
+                            <i class="fas fa-play-circle"></i>
+                            <span>ITTY BITTY</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lugares por Visitar -->
+        <section id="places" class="card">
+            <h2>🌍 Lugares que Me Gustaría Visitar</h2>
+            <p>Mi lista de destinos soñados alrededor del mundo:</p>
+            
+            <div class="places-grid">
+                <div class="place-item">
+                    <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Nueva York" class="place-image">
+                    <div class="place-info">
+                        <h4>Nueva York, EE.UU.</h4>
+                        <p>La ciudad que nunca duerme, con sus rascacielos icónicos y cultura vibrante.</p>
+                    </div>
+                </div>
+
+                <div class="place-item">
+                    <img src="https://www.travelreport.mx/wp-content/uploads/2017/10/paris-1-1.jpg" alt="París" class="place-image">
+                    <div class="place-info">
+                        <h4>París, Francia</h4>
+                        <p>La ciudad del amor, con la Torre Eiffel y su exquisita gastronomía.</p>
+                    </div>
+                </div>
+
+                <div class="place-item">
+                    <img src="https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Italia" class="place-image">
+                    <div class="place-info">
+                        <h4>Italia</h4>
+                        <p>Roma, Venecia y Florencia, llenas de historia, arte y la mejor comida.</p>
+                    </div>
+                </div>
+
+                <div class="place-item">
+                    <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Playa México" class="place-image">
+                    <div class="place-info">
+                        <h4>Playas de México</h4>
+                        <p>Cancún, Tulum y Los Cabos con sus aguas turquesas y arenas blancas.</p>
+                    </div>
+                </div>
+
+                <div class="place-item">
+                    <img src="https://img.rtve.es/imagenes/alpes-suizos-viajar-visitar/1639070122354.jpg" alt="Naturaleza Europa" class="place-image">
+                    <div class="place-info">
+                        <h4>Alpes Suizos</h4>
+                        <p>Montañas majestuosas, lagos cristalinos y paisajes de ensueño.</p>
+                    </div>
+                </div>
+
+                <div class="place-item">
+                    <img src="https://unaideaunviaje.com/wp-content/uploads/2013/04/donde-como-cuando-ver-auroras-boreales-noruega-tromso-unaideaunviaje-01.jpg" alt="Lugar nevado" class="place-image">
+                    <div class="place-info">
+                        <h4>Noruega (Auroras Boreales)</h4>
+                        <p>Para presenciar el espectáculo mágico de las luces del norte.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mi Currículum -->
+        <section id="resume" class="card">
+            <h2>📄 Mi Currículum Profesional</h2>
+            <div class="story-placeholder">
+                <i class="fas fa-file-alt" style="font-size: 4rem; margin-bottom: 25px; color: #6bc5ff;"></i>
+                <h3>Experiencia y Formación Profesional</h3>
+                <p>Un vistazo detallado a mi trayectoria académica, experiencia laboral y habilidades técnicas.</p>
+                <a href="index.html" class="write-btn" style="background: linear-gradient(45deg, #6bc5ff, #075ee2);">
+                    Ver Currículum Completo
+                </a>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section id="contact" class="card">
+            <h2>Contacto</h2>
+            <p>Si deseas ponerte en contacto conmigo, no dudes en escribirme. Estoy siempre abierto a nuevas oportunidades y colaboraciones.</p>
+            
+            <div style="text-align: center; margin: 25px 0;">
+                <p><strong>Email:</strong> danimendivil9556@gmail.com</p>
+                <p><strong>Teléfono:</strong> 642 183 2219</p>
+                <p><strong>Ubicación:</strong> Navojoa, Sonora, México</p>
+            </div>
+            
+            <!-- Reemplaza # con tus enlaces reales -->
+            <div class="social-links">
+                <a href="https://www.instagram.com/danny_alberto_mendivil?igsh=MTFtbjN5Z3A5Yjh3NQ==" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/share/14K97tZwoxT/" aria-label="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="mailto:danimendivil9556@gmail.com" aria-label="Gmail"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/tu_usuario" aria-label="GitHub" target="_blank"><i class="fab fa-github"></i></a>
+            </div>
+        </section>
+                <!-- Pie de página -->
+        <footer class="card" style="text-align: center; margin-top: 50px;">
+            <p>&copy; 2025 Daniel Alberto Mendivil Camacho. Todos los derechos reservados.</p>
+            <p style="margin-top: 10px; font-size: 14px; color: rgba(255,255,255,0.7);">
+                Desarrollado usando HTML, CSS y JavaScript
+            </p>
+        </footer>
+    </div>
+    </div>
+
+    <!-- Modal para fotos -->
+    <div id="photoModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <img id="modalImage" class="modal-image" src="" alt="">
+            <h3 id="modalTitle"></h3>
+            <p id="modalDate"></p>
+            <div id="modalDescription"></div>
+            <div class="music-player">
+                <h4>🎵 Canción del momento</h4>
+                <p id="modalSong"></p>
+                <div id="modalPlayer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Autobiografía -->
+    <div id="autobiographyModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <button class="close-modal" onclick="closeAutobiography()">&times;</button>
+            <div class="autobiography-content">
+                <h2 style="text-align: center; color: #ffd93d; margin-bottom: 35px;">Mi Historia</h2>
+                
+                <div class="story-chapter">
+                    <h3>🎮 Mis Inicios</h3>
+                    <p>Desde pequeño siempre me apasionó la tecnología y los videojuegos. Recuerdo mi primera computadora y cómo pasaba horas explorando todo lo que podía hacer con ella.</p>
+                </div>
+
+                <div class="story-chapter">
+                    <h3>💻 Descubriendo la Programación</h3>
+                    <p>Fue en la preparatoria cuando escribí mis primeras líneas de código. Al principio fue un reto, pero esa sensación de crear algo desde cero me enganchó completamente.</p>
+                </div>
+
+                <div class="story-chapter">
+                    <h3>🏃‍♂️ Pasión por el Deporte</h3>
+                    <p>Paralelamente, descubrí que el atletismo era mi escape y mi forma de mantener el balance. Correr se convirtió en mi meditación en movimiento.</p>
+                </div>
+
+                <div class="story-chapter">
+                    <h3>🌟 Momentos Definitivos</h3>
+                    <p>El día que decidí estudiar Ingeniería en Software marcó un antes y después. Sabía que estaba siguiendo mi verdadera pasión.</p>
+                </div>
+
+                <div class="story-chapter">
+                    <h3>🚀 Mi Visión Actual</h3>
+                    <p>Hoy combino mi amor por la tecnología con mis otras pasiones, entendiendo que el balance es clave para una vida plena.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== DATOS DE LAS FOTOS =====
+        const photoData = {
+            1: {
+                title: "Salida de Prepa",
+                date: "18 de enero, 2023",
+                description: "Este día representó un antes y un después en mi vida. Fue cuando entendí la importancia de valorar los pequeños momentos y las personas que están a tu lado.",
+                song: "Canción: 'Seventh' - INOHA",
+                image: "SalidaPrepa.jpg"
+            },
+            2: {
+                title: "Graduación",
+                date: "12 de mayo, 2023",
+                description: "Un antes y un despues de lo que seria mi vida despues de la preparatoria.",
+                song: "Canción: 'Sparks' - Coldplay",
+                image: "FotoGraduacion.jpg"
+            },
+            3: {
+                title: "Salida con mi amigo",
+                date: "17 de febrero, 2024",
+                description: "El ha sido muy importante en mi vida, nos vemos pocas veces al año por vivir en diferentes partes pero cada salida con el, es unica.",
+                song: "Canción: 'Pluto Proyector' - remyboi",
+                image: "SalidaConClau.jpg"
+            },
+            4: {
+                title: "Mi grupo de la Uni",
+                date: "19 de febrero, 2024",
+                description: "tengo mi grupo de amigos de universidad, los cuales valoro mucho su amistad.",
+                song: "Canción: 'Seventh' - INOHA",
+                image: "AmistadesUni.jpg"
+            },
+            5: {
+                title: "Selfie",
+                date: "20 de febrero, 2024",
+                description: "Esa rara ocasión donde todo parece alinearse perfectamente. Un instante de tranquilidad y reflexión que aprecio profundamente.",
+                song: "Canción: 'older' - Isabel LaRosa",
+                image: "Selfiee.jpg"
+            },
+            6: {
+                title: "Ver pelicula acompañado",
+                date: "3 de mayo, 2024",
+                description: "Salida al cine con mis amigos de la prepa que aun que ya nos vemos mucho, seguimos recurriendonos",
+                song: "Canción: 'My Love Mine All Mine' - Mistki",
+                image: "SalidaAlCine.jpg"
+            },
+            7: {
+                title: "Una de mis amistades mas lindas que me ha dado la Ues",
+                date: "05 de diciembre, 2024",
+                description: "Pareciera que fue una salida simple, pero las charlas con ella son unicas y no las cambiaria por nada",
+                song: "Canción 'Welcome and goodbye' - Dream, Ivory",
+                image: "Amistad.jpg"
+            },
+            8: {
+                title: "Pista de hielo",
+                date: "21 de diciembre, 2024",
+                description: "Mis amigas organizaron una salida para divertirnos, un momento muy especial y que recordare con cariño. (me cai mas que lo qu me pasee)",
+                song: "Canción 'I'amore dice ciao' - emptiness",
+                image: "PistadeHielo.jpg"
+            },
+            9: {
+                title: "Nueva amistad",
+                date: "18 de marzo, 2025",
+                description: "Tenia poco conociendo a mi nueva amiga, pero fue tal la conexion con su amistad que ahora somos grandes amigos.",
+                song: "Canción 'Otonoke' - Creepy Nuts",
+                image: "SalidaConEri.jpg"
+            },
+            10: {
+                title: "Algo bonito que no ocurrira",
+                date: "12 de septiembre, 2025",
+                description: "Perdi a mi padre a muy temprana edad, gracias a la IA pude recrear un recuerdo que aun que no paso, para mi se ve muy real y lo atesorare.",
+                song: "Canción 'Fantasmas' - Humbe",
+                image: "Dadandme.jpg"
+            }
+        };
+
+        // ===== FUNCIONES PARA GALERÍA DE FOTOS =====
+        let showingMorePhotos = false;
+
+        function togglePhotos() {
+            const hiddenPhotos = document.querySelectorAll('.hidden-photo');
+            const showMoreBtn = document.querySelector('.show-more-btn');
+            
+            hiddenPhotos.forEach(photo => {
+                photo.style.display = showingMorePhotos ? 'none' : 'block';
+            });
+            
+            showingMorePhotos = !showingMorePhotos;
+            showMoreBtn.textContent = showingMorePhotos ? 'Mostrar Menos Fotos' : 'Mostrar Más Fotos';
+        }
+
+        // ===== FUNCIONES PARA MODAL DE FOTOS =====
+        function openModal(photoId) {
+            const modal = document.getElementById('photoModal');
+            const data = photoData[photoId];
+            
+            document.getElementById('modalImage').src = data.image;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalDate').textContent = data.date;
+            document.getElementById('modalDescription').textContent = data.description;
+            document.getElementById('modalSong').textContent = data.song;
+            
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('photoModal').style.display = 'none';
+        }
+
+        // ===== FUNCIONES PARA AUTOBIOGRAFÍA =====
+        function openAutobiography() {
+            document.getElementById('autobiographyModal').style.display = 'block';
+        }
+
+        function closeAutobiography() {
+            document.getElementById('autobiographyModal').style.display = 'none';
+        }
+
+        // ===== FUNCIONES PARA MÚSICA =====
+        function playSong(songName, songUrl) {
+            if (songUrl && songUrl !== 'https://open.spotify.com/intl-es/track/2vWUBOmMS1W6x2dhovTp97?si=941ffa07036d427f') {
+                // Abre el enlace de la canción (Spotify, YouTube, etc.)
+                window.open(songUrl, '_blank');
+            } else {
+                alert(`🎵 Reproduciendo: ${songName}\n\nPara agregar la canción:\n1. Consigue el enlace de Spotify/YouTube\n2. Reemplaza el '#' en el código por el enlace real\n3. La canción se abrirá en una nueva pestaña`);
+            }
+        }
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                window.scrollTo({
+                    top: targetElement.offsetTop - 20,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+
+        // ===== CERRAR MODALES AL HACER CLICK FUERA =====
+        window.onclick = function(event) {
+            const photoModal = document.getElementById('photoModal');
+            const autobiographyModal = document.getElementById('autobiographyModal');
+            
+            if (event.target === photoModal) {
+                closeModal();
+            }
+            if (event.target === autobiographyModal) {
+                closeAutobiography();
+            }
+        }
+
+        // ===== INICIALIZACIÓN =====
+        // Ocultar fotos adicionales al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            const hiddenPhotos = document.querySelectorAll('.hidden-photo');
+            hiddenPhotos.forEach(photo => {
+                photo.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
